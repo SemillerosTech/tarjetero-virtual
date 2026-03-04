@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 33% 95%;
+    --foreground: 224 49% 27%;
+    --brand: 224 49% 27%;
+
+    --card: 36 30% 97%;
+    --card-foreground: 224 49% 27%;
+
+    --popover: 36 30% 97%;
+    --popover-foreground: 224 49% 27%;
+
+    --primary: 14 55% 52%;
+    --primary-foreground: 36 30% 97%;
+
+    --secondary: 35 25% 88%;
+    --secondary-foreground: 224 49% 27%;
+
+    --muted: 35 20% 90%;
+    --muted-foreground: 220 15% 45%;
+
+    --accent: 220 45% 25%;
+    --accent-foreground: 36 30% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 14 55% 52%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom tokens */
+    --card-shadow:
+      0 8px 32px -8px hsl(14 55% 52% / 0.12),
+      0 2px 8px -2px hsl(220 30% 18% / 0.06);
+    --card-shadow-hover:
+      0 16px 48px -12px hsl(14 55% 52% / 0.18),
+      0 4px 12px -2px hsl(220 30% 18% / 0.08);
+
+    --font-display: "Montserrat", system-ui, sans-serif;
+    --font-body: "Montserrat", system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 35 20% 90%;
+    --card: 220 25% 14%;
+    --card-foreground: 35 20% 90%;
+    --popover: 220 25% 14%;
+    --popover-foreground: 35 20% 90%;
+    --primary: 14 55% 55%;
+    --primary-foreground: 220 25% 10%;
+    --secondary: 220 20% 20%;
+    --secondary-foreground: 35 20% 90%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 35 15% 60%;
+    --accent: 35 30% 75%;
+    --accent-foreground: 220 25% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 14 55% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground bg-fixed bg-cover bg-center;
+    background-image: url("/fondo.png");
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+}
